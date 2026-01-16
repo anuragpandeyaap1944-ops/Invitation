@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Day | A Journey</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;600&family=Great+Vibes&family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-strong: rgba(20, 20, 30, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --gold: #fbbf24;
+            --gold-glow: rgba(251, 191, 36, 0.5);
+            --rose: #fda4af;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Ambient Particles --- */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* --- Layout & Sections --- */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            z-index: 10;
+        }
+
+        .screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+            z-index: -1;
+        }
+
+        /* --- Intro Screen --- */
+        #intro-screen { text-align: center; z-index: 20; }
+        
+        .intro-frame {
+            border: 1px solid var(--gold);
+            padding: 3rem 1.5rem;
+            border-radius: 100px 100px 0 0;
+            border-bottom: none;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.03), transparent);
+        }
+        .intro-frame::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        h1.title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            text-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: var(--rose);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        p.poetic-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 400px;
+        }
+        .highlight {
+            color: var(--text-main);
+            font-weight: 600;
+            border-bottom: 1px solid var(--rose);
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, var(--gold), #f59e0b);
+            color: #1a1a1a;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(251, 191, 36, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .btn-primary:active { transform: scale(0.95); }
+
+        /* --- Map Screen --- */
+        #map-screen {
+            justify-content: flex-start;
+            padding: 0;
+            padding-bottom: 80px;
+        }
+        
+        .header-bar {
+            width: 100%;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), transparent);
+            z-index: 5;
+        }
+        
+        .music-toggle {
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+        }
+
+        .journey-map {
+            flex-grow: 1;
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        .path-svg {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 100%;
+            width: 100px;
+            z-index: 1;
+        }
+        
+        .location-node {
+            position: relative;
+            z-index: 2;
+            width: 80%;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.5;
+            filter: grayscale(1);
+            transition: all 0.5s ease;
+        }
+        .location-node.active {
+            opacity: 1;
+            filter: grayscale(0);
+            transform: scale(1.05);
+        }
+        .location-node.locked { pointer-events: none; }
+
+        .node-marker {
+            width: 60px;
+            height: 60px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .active .node-marker {
+            background: rgba(251, 191, 36, 0.2);
+            border-color: var(--gold);
+            color: var(--gold);
+            animation: pulse 2s infinite;
+        }
+        .active .node-marker::after {
+            content: 'Tap Me';
+            position: absolute;
+            top: -25px;
+            font-size: 0.7rem;
+            background: var(--gold);
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+            animation: bounce 1s infinite;
+        }
+        .node-label {
+            position: absolute;
+            left: 65%;
+            background: var(--glass);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-border);
+            width: 120px;
+        }
+        .location-node:nth-child(even) .node-label {
+            left: auto;
+            right: 65%;
+            text-align: right;
+        }
+
+        .gift-hud {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            gap: 15px;
+            border: 1px solid var(--glass-border);
+            z-index: 20;
+        }
+        .gift-slot {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: all 0.5s ease;
+        }
+        .gift-slot.unlocked {
+            color: var(--rose);
+            background: rgba(253, 164, 175, 0.2);
+            box-shadow: 0 0 10px rgba(253, 164, 175, 0.4);
+        }
+
+        /* --- Common Modal/Popup Styles --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+            backdrop-filter: blur(8px);
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 15px var(--gold-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        .modal-overlay.active .modal-card { transform: scale(1); }
+
+        /* Rules */
+        .rules-list {
+            text-align: left;
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .rules-list li {
+            margin-bottom: 10px;
+            list-style: none;
+            position: relative;
+            padding-left: 20px;
+        }
+        .rules-list li::before {
+            content: '♥';
+            color: var(--rose);
+            position: absolute;
+            left: 0;
+            top: 4px;
+        }
+
+        /* Quiz */
+        .quiz-question {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Cinzel', serif;
+            color: var(--text-main);
+        }
+        .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+        .quiz-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            color: var(--text-main);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .quiz-btn:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); }
+        .quiz-btn.correct { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; color: #22c55e; }
+        .quiz-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #ef4444; animation: shake 0.5s; }
+
+        /* --- Beautified Bottom Sheet --- */
+        .bottom-sheet {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            background: var(--glass-strong);
+            backdrop-filter: blur(20px);
+            border-radius: 30px 30px 0 0;
+            padding: 2.5rem 2rem;
+            transform: translateY(110%);
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 40;
+            border-top: 2px solid var(--gold);
+            box-shadow: 0 -10px 50px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .bottom-sheet.active { transform: translateY(0); }
+        
+        .sheet-handle {
+            width: 50px;
+            height: 5px;
+            background: var(--gold);
+            border-radius: 10px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.6;
+            box-shadow: 0 0 10px var(--gold);
+        }
+        .sheet-content h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .sheet-time {
+            display: inline-block;
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.1), transparent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            color: var(--rose);
+            border-left: 2px solid var(--rose);
+            font-weight: 600;
+        }
+        .sheet-desc {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* --- Special Ghatkopar Effect --- */
+        .ghatkopar-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: black;
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s;
+        }
+        .ghatkopar-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .heartbeat-circle {
+            width: 100px; height: 100px;
+            background: radial-gradient(circle, #ef4444 0%, transparent 70%);
+            border-radius: 50%;
+            animation: heartbeat 1.5s infinite;
+        }
+        .mystery-text {
+            margin-top: 2rem;
+            font-family: 'Cinzel';
+            color: var(--gold);
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: fadeInText 3s forwards;
+            animation-delay: 0.5s;
+        }
+
+        /* --- Password Inputs --- */
+        .password-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            outline: none;
+        }
+        .password-input:focus { border-color: var(--gold); box-shadow: 0 0 10px var(--gold-glow); }
+
+        /* --- Final Lock Screen --- */
+        #final-screen { z-index: 60; }
+        
+        /* Updated z-index for background animation vs content */
+        .confetti-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; 
+            z-index: 0; /* Behind the letter */
+        }
+
+        .lock-container {
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            width: 100%;
+            max-width: 350px;
+            position: relative;
+            z-index: 10; /* Above hearts */
+        }
+        .lock-icon { font-size: 3rem; color: var(--rose); margin-bottom: 1.5rem; }
+        
+        /* Updated Letter Styles */
+        .letter-content {
+            display: none;
+            background: #fdfbf7;
+            color: #1a1a1a;
+            padding: 2rem 2.5rem;
+            border-radius: 5px;
+            width: 95%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: rotate(-1deg);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 0 5px rgba(255,255,255,0.2);
+            font-family: 'Patrick Hand', cursive; 
+            border: 1px solid #e2e8f0;
+            position: relative;
+            z-index: 10; /* Above hearts */
+        }
+        
+        /* Letter Decoration */
+        .letter-content::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 2px solid rgba(253, 164, 175, 0.4);
+            pointer-events: none;
+        }
+
+        .letter-body {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            text-align: left;
+            margin-top: 1rem;
+        }
+        
+        .letter-body p {
+            margin-bottom: 1rem;
+        }
+
+        /* --- Animations --- */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(251, 191, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+        @keyframes unlockSpin {
+            0% { transform: rotate(0); }
+            100% { transform: rotate(360deg) scale(1.5); opacity: 0; }
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+        @keyframes fadeInText {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden-el { display: none !important; }
+        .overlay-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 35; opacity: 0;
+            pointer-events: none; transition: opacity 0.3s;
+        }
+        .overlay-bg.visible { opacity: 1; pointer-events: auto; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <!-- NOTE: Replace the src below with the actual link to "Running Up That Hill" by Kate Bush if you have it -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_5172e00c3b.mp3" type="audio/mpeg"> 
+    </audio>
+
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Intro Screen -->
+    <section id="intro-screen" class="screen">
+        <div class="intro-frame">
+            <h1 class="title">A Day For Us</h1>
+            <div class="subtitle">A Journey of Moments</div>
+            <p class="poetic-text">
+                I planned a day.<br>
+                From 12 PM to 6 PM.<br><br>
+                Your only responsibility<br>
+                <span class="highlight">is just to be ready.</span>
+            </p>
+            <button class="btn-primary" onclick="app.showRules()">Start The Journey</button>
+        </div>
+    </section>
+
+    <!-- Rules Modal -->
+    <div class="modal-overlay" id="rules-modal">
+        <div class="modal-card">
+            <h2 style="font-family:'Cinzel'; color:var(--gold); margin-bottom:0.5rem;">The Plan & Rules</h2>
+            <p style="color:var(--rose); font-size:0.9rem;">12:00 PM — 6:00 PM</p>
+            <ul class="rules-list">
+                <li>I have planned a route for us.</li>
+                <li>Tap the glowing location to reveal it.</li>
+                <li><strong>Password Required:</strong> You must know the secret word to open the location.</li>
+                <li>Solve the riddle to unlock the next place.</li>
+                <li><strong>Crucial Hint:</strong> Each riddle answer reveals a gift I have for you.</li>
+            </ul>
+            <button class="btn-primary" onclick="app.startJourney()">Are you ready?<br><span style="font-size:0.8rem">Let's Begin</span></button>
+        </div>
+    </div>
+
+    <!-- Location Password Modal -->
+    <div class="modal-overlay" id="location-password-modal">
+        <div class="modal-card">
+            <h3 style="color:var(--gold); margin-bottom:15px; font-family:'Cinzel';">Secret Word Required</h3>
+            <p id="loc-pwd-hint" style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Whisper the password...</p>
+            <input type="text" class="password-input" id="loc-password-input" placeholder="Type here..." autocomplete="off">
+            <button class="btn-primary" style="padding: 0.8rem 2rem; font-size: 0.9rem;" onclick="app.checkLocationPassword()">Reveal Quiz</button>
+            <p id="loc-error-msg" style="color: #ef4444; margin-top: 10px; opacity: 0; font-size: 0.8rem;">That's not it, love.</p>
+        </div>
+    </div>
+
+    <!-- Special Ghatkopar Overlay -->
+    <div class="ghatkopar-overlay" id="ghatkopar-effect">
+        <div class="heartbeat-circle"></div>
+        <div class="mystery-text">Someone Special is Waiting...</div>
+    </div>
+
+    <!-- Map Screen -->
+    <section id="map-screen" class="screen hidden">
+        <div class="header-bar">
+            <h3 style="font-family: 'Cinzel'; font-size: 1.2rem; color: var(--gold);">The Itinerary</h3>
+            <div class="music-toggle" onclick="app.toggleMusic()">
+                <i class="fas fa-music" id="music-icon"></i>
+            </div>
+        </div>
+
+        <div class="journey-map" id="journey-map">
+            <svg class="path-svg">
+                <line x1="50%" y1="0" x2="50%" y2="100%" stroke="rgba(255,255,255,0.1)" stroke-width="2" stroke-dasharray="5,5" />
+            </svg>
+            <!-- Nodes will be injected here by JS -->
+        </div>
+
+        <div class="gift-hud">
+            <div class="gift-slot" id="gift-0"><i class="fas fa-question"></i></div>
+            <div class="gift-slot" id="gift-1"><i class="fas fa-question"></i></div>
+            <div class="gift-slot" id="gift-2"><i class="fas fa-question"></i></div>
+            <div class="gift-slot" id="gift-3"><i class="fas fa-question"></i></div>
+        </div>
+    </section>
+
+    <!-- Bottom Sheet (Location Info) -->
+    <div class="overlay-bg" id="overlay" onclick="app.closeSheet()"></div>
+    <div class="bottom-sheet" id="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-content">
+            <h2 id="sheet-title">Location Name</h2>
+            <span class="sheet-time" id="sheet-time">12:00 PM</span>
+            <p class="sheet-desc" id="sheet-desc">Description goes here...</p>
+            <button class="btn-primary" style="width: 100%; box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);" onclick="app.startQuiz()">Begin Challenge</button>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div class="modal-overlay" id="quiz-modal">
+        <div class="modal-card">
+            <h3 style="color:var(--gold); margin-bottom:10px; font-size:0.9rem; text-transform:uppercase;">Guess the Gift</h3>
+            <p class="quiz-question" id="quiz-q">Question text?</p>
+            <div class="quiz-options" id="quiz-options"></div>
+        </div>
+    </div>
+
+    <!-- Final Lock Screen -->
+    <section id="final-screen" class="screen hidden">
+        <canvas id="confetti" class="confetti-canvas"></canvas>
+        <div class="lock-container" id="lock-interface">
+            <i class="fas fa-lock lock-icon" id="lock-icon"></i>
+            <h2 style="font-family: 'Cinzel'; margin-bottom: 1rem;">The Final Reveal</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">To open the letter, enter the special date u remmembered</p>
+            <input type="password" class="password-input" id="final-password" placeholder="1234" maxlength="4">
+            <button class="btn-primary" onclick="app.checkFinalPassword()">Unlock Memory</button>
+            <p id="final-error-msg" style="color: #ef4444; margin-top: 10px; opacity: 0; font-size: 0.8rem;">Incorrect. Try again, love.</p>
+        </div>
+        
+        <!-- Updated Letter Content -->
+        <div class="letter-content" id="letter-content">
+            <h1 style="color: #d63384; margin-bottom: 0.5rem; text-align: center; font-family: 'Great Vibes', cursive; font-size: 2.5rem;">Hey Shri ❤️</h1>
+            
+            <div class="letter-body">
+                <p>Kaisi ho cutie pie? Sbse pehle toh wish u a many many happy returns of the day dear. Mujhe pata hai aap abhi bahot happy hogi aur sach batau toh mujhe aapka hasta hua chehra bahot psnd hai aur mai chahta hun aap humesha life me bahot khush rho dear.</p>
+                
+                <p>Apko pata hai abhi mai apka photo dekh ke aapko yaad kr rha hun aur aesa feel ho rha hai ki aap se hi baat kr rha hun... yaar dekhte hi dekhte 1 saal beet gye na. Mujhe aaj bhi yaad hai <strong>17 January 2025</strong>, what a special day. Uss din meri choti Shri 18 years ki ho gyi thi aur mujhe life ka one of the best day mila.</p>
+                
+                <p>Uss din ka har ek pal har ek experience mai kabhi bhi nhi bhul skta hun, aapko yaad hai na? Aur woh kya tha "concealer" (abhi abhi maine google kiya hai ye 😛). Yaar first time life me concealer se mera introduction hua tha... waise congrats aaj aap 19 ki ho gyi ho ek dum big girl ho gyi ho aesa sound kr rha h na par mere liye toh aap abhi bhi choti si cute si Shri ho jo humesha masti krti rehti hai.</p>
+                
+                <p>Waise ek secret ki baat batau, mai aaj bhi kbhi kbhi wo song sunta hun aur wo mujhe aapke pass hone ka aehsas dilata hai:<br>
+                <em>"Tu bann ja gali banaras ki, mai sham talak bhatku tujhme..."</em></p>
+                
+                <p>Shri kabhi kbhi mai sochta hun kash aap mujhe bachpan si mili hoti hum school me sath me hote aur mai aap pe fida hota aapko apna tiffin laake deta roz hair style rkhta aapko impress krne ke liye. Black board me sbka naam likhta lekin aapka kabhi nhi likhta, apki mummy ko impress krke aapke ghrme aa jata aur mai ghr jate wqt aapka school bag le leta.</p>
+                
+                <p>Shri mujhe ek baat batao aap itni cute kyu ho mujhe aap bahot pyari lgti ho... I wish Shri agle janam aao mujhe jr std ne milna aapke sath A se start krke life ke Z tak ka safar tay krunga.</p>
+                
+                <p>Yrr 2024 me aapka aana meri life me, I think thakur me mera aana safal hua mai toh soch rha hun apke upr pura book likhdu jiska title hoga <strong>"A whole year with my dear"</strong>. Mast na? Kehne ke liye bahot kuch hai mnn me pr koi na sath me milkr baat krenge.</p>
+                
+                <p>Abhi ke liye once again happy birthday meri choti bachi, I hope apko duniya ki saari khushiyan mile aur aap bahot successfull ho life me aur humesha mere sath rho. Last me bss itna hi kehna hai ki be my Shri, I will be ur cuppycake.</p>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: right; font-size: 1.3rem; font-family: 'Great Vibes', cursive; color: #d63384;">
+                Lots of love Shri,<br>
+                Love you dher saara meri choti bachi.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const gameData = [
+            {
+                id: 0,
+                name: "Siddhivinayak Temple",
+                password: "shri",
+                time: "12:00 PM - 1:00 PM",
+                desc: "We start with blessings. Amidst the bells and the chants, a moment of gratitude for having found you.",
+                icon: "fa-gopuram",
+                giftIcon: "fa-fan",
+                quiz: {
+                    q: "I bloom with grace and carry a scent of love. Nature's way of saying 'You are beautiful'. What am I?",
+                    options: ["A Diamond", "A Flower", "A Song", "A Star"],
+                    correct: 1
+                }
+            },
+            {
+                id: 1,
+                name: "Marine Drive",
+                password: "choti bachi",
+                time: "2:00 PM - 3:30 PM",
+                desc: "The Queen's Necklace. Just the sea breeze, the horizon, and us walking side by side.",
+                icon: "fa-water",
+                giftIcon: "fa-gem", 
+                quiz: {
+                    q: "I dangle and shine, whispering secrets to your cheeks. I am a jewel that listens. What am I?",
+                    options: ["A Necklace", "An Earring", "A Ring", "A Crown"],
+                    correct: 1
+                }
+            },
+            {
+                id: 2,
+                name: "Ghatkopar",
+                password: "baby",
+                time: "4:00 PM - 5:00 PM",
+                desc: "A chaotic junction, but a special meeting. Sometimes the busiest places hold the quietest smiles.",
+                icon: "fa-hand-holding-heart",
+                giftIcon: "fa-ring", 
+                quiz: {
+                    q: "I dance with your steps, a metallic melody at your feet. I chime when you walk. What am I?",
+                    options: ["A Shoe", "An Anklet", "A Bangle", "A Bell"],
+                    correct: 1
+                }
+            },
+            {
+                id: 3,
+                name: "Park",
+                password: "cutu",
+                time: "5:30 PM - 6:00 PM",
+                desc: "Ending at a green sanctuary. A quiet garden to watch the sunset and just be.",
+                icon: "fa-tree",
+                giftIcon: "fa-puzzle-piece", 
+                quiz: {
+                    q: "Small and cute, a mini version of charm. I am a playful keeper of memories. What am I?",
+                    options: ["A Photo", "A Doll", "A Mirror", "A Book"],
+                    correct: 1
+                }
+            }
+        ];
+
+        const app = {
+            currentStep: 0,
+            musicPlaying: false,
+            audio: document.getElementById('bg-music'),
+
+            init: function() {
+                this.createParticles();
+                this.renderMap();
+            },
+
+            createParticles: function() {
+                const container = document.getElementById('particles');
+                for(let i=0; i<20; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'particle';
+                    p.style.left = Math.random() * 100 + '%';
+                    p.style.width = p.style.height = (Math.random() * 6 + 2) + 'px';
+                    p.style.animationDuration = (Math.random() * 8 + 5) + 's';
+                    p.style.animationDelay = (Math.random() * 5) + 's';
+                    container.appendChild(p);
+                }
+            },
+
+            toggleMusic: function() {
+                const icon = document.getElementById('music-icon');
+                if(this.musicPlaying) {
+                    this.audio.pause();
+                    icon.className = 'fas fa-music';
+                } else {
+                    this.audio.play().catch(e => console.log("Audio needs interaction"));
+                    icon.className = 'fas fa-pause';
+                }
+                this.musicPlaying = !this.musicPlaying;
+            },
+
+            showRules: function() {
+                document.getElementById('rules-modal').classList.add('active');
+                if(!this.musicPlaying) this.toggleMusic();
+            },
+
+            startJourney: function() {
+                document.getElementById('rules-modal').classList.remove('active');
+                document.getElementById('intro-screen').classList.add('hidden');
+                document.getElementById('map-screen').classList.remove('hidden');
+            },
+
+            renderMap: function() {
+                const mapContainer = document.getElementById('journey-map');
+                Array.from(mapContainer.children).forEach(child => {
+                    if(!child.classList.contains('path-svg')) mapContainer.removeChild(child);
+                });
+
+                gameData.forEach((loc, index) => {
+                    const node = document.createElement('div');
+                    node.className = `location-node ${index === 0 ? 'active' : 'locked'}`;
+                    node.id = `node-${index}`;
+                    
+                    node.onclick = () => {
+                        if(index === this.currentStep) {
+                            // Instead of opening location directly, ask for password
+                            this.promptLocationPassword(index);
+                        }
+                    };
+
+                    node.innerHTML = `
+                        <div class="node-marker">
+                            <i class="fas ${loc.icon}"></i>
+                        </div>
+                        <div class="node-label">${loc.name}</div>
+                    `;
+                    mapContainer.appendChild(node);
+                });
+            },
+
+            promptLocationPassword: function(index) {
+                const modal = document.getElementById('location-password-modal');
+                document.getElementById('loc-password-input').value = '';
+                document.getElementById('loc-error-msg').style.opacity = 0;
+                modal.classList.add('active');
+            },
+
+            checkLocationPassword: function() {
+                const input = document.getElementById('loc-password-input').value.toLowerCase().trim();
+                const correctPass = gameData[this.currentStep].password;
+                const errorMsg = document.getElementById('loc-error-msg');
+
+                if (input === correctPass) {
+                    document.getElementById('location-password-modal').classList.remove('active');
+                    
+                    // Special Ghatkopar Check (Index 2)
+                    if (this.currentStep === 2) {
+                        this.triggerGhatkoparEffect();
+                    } else {
+                        // Delay slightly to allow modal to close smoothly
+                        setTimeout(() => {
+                            this.openLocation(this.currentStep);
+                        }, 300);
+                    }
+                } else {
+                    errorMsg.style.opacity = 1;
+                }
+            },
+
+            triggerGhatkoparEffect: function() {
+                const overlay = document.getElementById('ghatkopar-effect');
+                overlay.classList.add('active');
+                
+                // Keep overlay for 4 seconds, then show the card
+                setTimeout(() => {
+                    overlay.classList.remove('active');
+                    this.openLocation(this.currentStep);
+                }, 4000);
+            },
+
+            openLocation: function(index) {
+                const data = gameData[index];
+                document.getElementById('sheet-title').innerText = data.name;
+                document.getElementById('sheet-time').innerText = data.time;
+                document.getElementById('sheet-desc').innerText = data.desc;
+                
+                document.getElementById('overlay').classList.add('visible');
+                document.getElementById('bottom-sheet').classList.add('active');
+            },
+
+            closeSheet: function() {
+                document.getElementById('overlay').classList.remove('visible');
+                document.getElementById('bottom-sheet').classList.remove('active');
+            },
+
+            startQuiz: function() {
+                this.closeSheet();
+                const data = gameData[this.currentStep];
+                const modal = document.getElementById('quiz-modal');
+                const qEl = document.getElementById('quiz-q');
+                const optsEl = document.getElementById('quiz-options');
+
+                qEl.innerText = data.quiz.q;
+                optsEl.innerHTML = '';
+
+                data.quiz.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => this.checkAnswer(idx, btn);
+                    optsEl.appendChild(btn);
+                });
+
+                modal.classList.add('active');
+            },
+
+            checkAnswer: function(selectedIndex, btnElement) {
+                const data = gameData[this.currentStep];
+                
+                if(selectedIndex === data.quiz.correct) {
+                    btnElement.classList.add('correct');
+                    setTimeout(() => {
+                        this.unlockNextLevel();
+                    }, 800);
+                } else {
+                    btnElement.classList.add('wrong');
+                    setTimeout(() => btnElement.classList.remove('wrong'), 500);
+                }
+            },
+
+            unlockNextLevel: function() {
+                document.getElementById('quiz-modal').classList.remove('active');
+                
+                const giftSlot = document.getElementById(`gift-${this.currentStep}`);
+                giftSlot.classList.add('unlocked');
+                giftSlot.innerHTML = `<i class="fas ${gameData[this.currentStep].giftIcon}"></i>`;
+
+                const currentNode = document.getElementById(`node-${this.currentStep}`);
+                currentNode.classList.remove('active');
+                currentNode.style.opacity = '0.7';
+                currentNode.style.filter = 'grayscale(0.5)';
+
+                this.currentStep++;
+
+                if(this.currentStep < gameData.length) {
+                    const nextNode = document.getElementById(`node-${this.currentStep}`);
+                    nextNode.classList.remove('locked');
+                    nextNode.classList.add('active');
+                    nextNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    setTimeout(() => {
+                        this.showFinalLock();
+                    }, 1000);
+                }
+            },
+
+            showFinalLock: function() {
+                document.getElementById('map-screen').classList.add('hidden');
+                document.getElementById('final-screen').classList.remove('hidden');
+            },
+
+            checkFinalPassword: function() {
+                const input = document.getElementById('final-password').value;
+                const errorMsg = document.getElementById('final-error-msg');
+                const lockIcon = document.getElementById('lock-icon');
+
+                if(input.length === 4) {
+                    lockIcon.style.animation = "unlockSpin 1s forwards";
+                    errorMsg.style.opacity = 0;
+                    
+                    setTimeout(() => {
+                        this.triggerConfetti(); // This now triggers hearts
+                        document.getElementById('lock-interface').style.display = 'none';
+                        const letter = document.getElementById('letter-content');
+                        letter.style.display = 'block';
+                        letter.animate([
+                            { transform: 'scale(0.8) rotate(0deg)', opacity: 0 },
+                            { transform: 'scale(1) rotate(-1deg)', opacity: 1 }
+                        ], { duration: 800, fill: 'forwards', easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
+                    }, 800);
+                } else {
+                    errorMsg.style.opacity = 1;
+                    errorMsg.parentElement.animate([
+                        { transform: 'translateX(0)' },
+                        { transform: 'translateX(-10px)' },
+                        { transform: 'translateX(10px)' },
+                        { transform: 'translateX(0)' }
+                    ], { duration: 300 });
+                }
+            },
+
+            triggerConfetti: function() {
+                const canvas = document.getElementById('confetti');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const pieces = [];
+                const colors = ['#e11d48', '#fda4af', '#fb7185', '#f43f5e']; // Red/Pink shades
+
+                for(let i=0; i<80; i++) {
+                    pieces.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height + canvas.height, // Start below
+                        size: Math.random() * 20 + 10,
+                        speed: Math.random() * 2 + 1, // Slower for background feel
+                        oscillation: Math.random() * 2,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    pieces.forEach(p => {
+                        p.y -= p.speed; // Float Up
+                        p.x += Math.sin(p.y * 0.01 + p.oscillation) * 1; // Wiggle
+                        
+                        ctx.font = p.size + "px Arial";
+                        ctx.fillStyle = p.color;
+                        ctx.fillText("❤️", p.x, p.y);
+
+                        if(p.y < -50) {
+                            // Reset when it goes off screen
+                            p.y = canvas.height + Math.random() * 100; 
+                            p.x = Math.random() * canvas.width;
+                        }
+                    });
+                    
+                    requestAnimationFrame(draw);
+                }
+                draw();
+            }
+        };
+
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>
